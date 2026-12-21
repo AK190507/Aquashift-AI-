@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block nav %}
+<a href="#overview" class="active">Overview</a><a href="#simulator">AI Simulator</a><a href="#comparison">Cooling Comparison</a>
+<a href="#recommendation">AI Recommendation</a><a href="#analytics">Analytics</a><a href="#reports">Reports</a>
+{% endblock %}
+{% block content %}
+<div id="banner" class="banner hidden"></div>
+
+<section id="overview" class="view active"><h1>Overview</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2"><div class="card"><h3>Corrosion risk distribution</h3><canvas id="ch-corr"></canvas></div>
+  <div class="card"><h3>Records by cooling type</h3><canvas id="ch-cool-n"></canvas></div></div>
+  <p class="note" id="wue-note"></p>
+</section>
+
+<section id="simulator" class="view"><h1>AI Simulator</h1>
+  <form id="sim-form" class="card form"></form>
+  <div class="actions"><button id="btn-sim" class="btn">Run predictions</button><span id="sim-msg" class="msg"></span></div>
+  <div class="grid4" id="sim-out"></div>
+</section>
+
+<section id="comparison" class="view"><h1>Cooling Comparison</h1>
+  <div class="card form" id="cmp-form">
+    <label>IT power (kW)<input type="number" id="c-it" value="2000" min="1"></label>
+    <label>Ambient (&deg;C)<input type="number" id="c-amb" value="32"></label>
+    <label>Server load (%)<input type="number" id="c-load" value="60"></label>
+    <label>Location<select id="c-loc"><option value="">All locations</option></select></label>
+  </div>
+  <div class="card"><h3>Priorities (weights)</h3><div class="weights" id="weights"></div></div>
+  <div class="actions"><button id="btn-cmp" class="btn">Compare 6 cooling options</button><span id="cmp-msg" class="msg"></span></div>
+  <div id="cmp-out"></div>
+</section>
+
+<section id="recommendation" class="view"><h1>AI Recommendation</h1>
+  <p class="note">Uses the inputs from the AI Simulator tab and the priorities from Cooling Comparison.</p>
+  <div class="actions"><button id="btn-rec" class="btn">Recommend configuration</button><span id="rec-msg" class="msg"></span></div>
+  <div id="rec-out"></div>
+</section>
+
+<section id="analytics" class="view"><h1>Analytics</h1>
+  <div class="grid2">
+    <div class="card"><h3>Mean PUE by cooling type</h3><canvas id="a-pue"></canvas></div>
+    <div class="card"><h3>Mean cooling power (kW) by cooling type</h3><canvas id="a-cool"></canvas></div>
+    <div class="card"><h3>Mean corrosion rate (mm/yr) by material</h3><canvas id="a-mat"></canvas></div>
+    <div class="card"><h3>Mean corrosion rate by water type</h3><canvas id="a-wt"></canvas></div>
+    <div class="card"><h3>PUE distribution</h3><canvas id="a-hist"></canvas></div>
+    <div class="card"><h3>IT power vs cooling power (500-row sample)</h3><canvas id="a-sc"></canvas></div>
+  </div>
+  <div class="card"><h3>Model performance <span class="tag">simulated data</span></h3><p class="note" id="metric-note"></p><div id="metrics"></div></div>
+</section>
+
+<section id="reports" class="view"><h1>Reports</h1>
+  <div class="card"><p>Downloads use the scenario set in <b>Cooling Comparison</b> (IT power, ambient, load, location).</p>
+  <div class="actions"><a class="btn" id="dl-csv-sum">CSV &ndash; cooling-type summary</a><a class="btn" id="dl-csv-cmp">CSV &ndash; scenario comparison</a>
+  <a class="btn" id="dl-csv-ds">CSV &ndash; dataset summary</a><a class="btn alt" id="dl-pdf">PDF &ndash; full report</a></div></div>
+</section>
+{% endblock %}
